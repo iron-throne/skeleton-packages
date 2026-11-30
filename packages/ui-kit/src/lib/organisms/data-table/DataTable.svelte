@@ -4,7 +4,7 @@
 	import { SortAlphaDown, SortAlphaUp, ArrowDownUp, Search } from 'svelte-bootstrap-icons';
 	import type { TableColumn } from '@aryagg/types';
 	import { parseInputValue } from '@aryagg/utils';
-	import { SkeletonLoader, NoData } from '../../atoms';
+	import { NoData } from '../../atoms';
 	import { Pagination } from '..';
 
 	let {
@@ -218,7 +218,13 @@
 			classes.tableWrapper
 		)}
 	>
-		<table class={cx('w-full text-sm', classes.table)}>
+		{#if loading}
+			<div role="status" class="sr-only">Loading table data</div>
+			<div class="text-accent pointer-events-none sticky top-0 left-0 z-20 -mb-[3px] h-[3px] overflow-hidden" aria-hidden="true">
+				<span class="block h-full w-2/5 rounded-[3px] bg-current motion-safe:animate-[ui-table-progress_1s_ease-in-out_infinite]"></span>
+			</div>
+		{/if}
+		<table class={cx('w-full text-sm', classes.table)} aria-busy={loading}>
 			<thead class={classes.thead || undefined}>
 				<tr class={cx('bg-surface-secondary text-secondary sticky top-0 z-10', classes.headRow)}>
 					{#each visibleColumns as col, ind (ind)}
@@ -292,11 +298,15 @@
 				{#if loading}
 					<!-- eslint-disable-next-line @typescript-eslint/no-unused-vars -->
 					{#each Array(pageSize) as _, i (i)}
-						<tr>
-							<!-- eslint-disable-next-line @typescript-eslint/no-unused-vars -->
-							{#each visibleColumns as _c, cInd (cInd)}
-								<td class={cx('px-4 py-3', classes.loadingCell)}>
-									<SkeletonLoader lines={1} height="0.85rem" />
+						<tr aria-hidden="true">
+							{#each visibleColumns as col, cInd (cInd)}
+								<td class={cx('px-4 py-3', col.class, classes.loadingCell)}>
+									<span
+										class={cx(
+											'block rounded-md bg-linear-to-r from-current/5 via-current/10 to-current/5 bg-size-[200%_100%] motion-safe:animate-[ui-table-shimmer_1.2s_linear_infinite]',
+											cInd === 0 ? 'h-3 w-3/5' : 'h-2.5 w-[70%]'
+										)}
+									></span>
 								</td>
 							{/each}
 							{#if actions}<td></td>{/if}
@@ -345,3 +355,20 @@
 		</table>
 	</div>
 </div>
+
+<style>
+	@keyframes -global-ui-table-shimmer {
+		to {
+			background-position: -200% 0;
+		}
+	}
+
+	@keyframes -global-ui-table-progress {
+		from {
+			transform: translateX(-100%);
+		}
+		to {
+			transform: translateX(250%);
+		}
+	}
+</style>
