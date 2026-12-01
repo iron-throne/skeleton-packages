@@ -1,6 +1,6 @@
 {
 	"name": "@aryagg/layout-kit",
-	"version": "0.0.7",
+	"version": "0.0.8",
 	"scripts": {
 		"dev": "vite dev --port 5172",
 		"build": "npm run prepack",
@@ -56,7 +56,7 @@
 		"svelte"
 	],
 	"dependencies": {
-		"@aryagg/ui-kit": "^0.2.10",
+		"@aryagg/ui-kit": "^0.2.13",
 		"@aryagg/utils": "^1.1.4",
 		"svelte-bootstrap-icons": "^3.3.0"
 	}
