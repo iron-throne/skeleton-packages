@@ -89,7 +89,7 @@
 </script>
 
 {#snippet tabIcon(tab: TabItem, selected: boolean)}
-	<Icon icon={selected ? (tab.icon ?? tab.icon) : tab.icon} klass="size-3.5" />
+	<Icon icon={selected ? (tab.selectedIcon ?? tab.icon) : tab.icon} klass="size-3.5" />
 {/snippet}
 
 <div class="text-primary {klass}">
